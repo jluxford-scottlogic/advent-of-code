@@ -44,9 +44,9 @@ checkRotation n xss (w,h) = checkCell (n - w) (h - 1) xss
 checkCellForSquareRotate :: Int -> [[Bool]] -> Int
 checkCellForSquareRotate _ [] = 0
 checkCellForSquareRotate n xss = sum (fmap (checkRotation n xss) combs) where
-    maxWidth = max (length xss) (n + 1)
-    maxHeight = max (length xss) (length (head xss) - n + 1)
-    combs = [(w,h) | w <- [1..maxWidth], h <- [1..maxHeight]]
+    maxWidth = min (length xss) (n + 1)
+    maxHeight = min (length xss) (length (head xss) - n + 1)
+    combs = [(w,h) | w <- [1..maxWidth], h <- [1..maxHeight], w + h < (length xss + 1)]
 
 iterateRowRotate :: Int -> [[Bool]] -> Int
 iterateRowRotate _ ([]:_) = 0
